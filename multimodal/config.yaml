@@ -1,0 +1,38 @@
+# 复制为 config.local.yaml 后填写私有路径。相对路径以当前 YAML 所在目录为基准。
+paths:
+  annotation: null         # 本地 annotation.json，获取方式见 README
+  image_root: null         # 与 image_path[0] 拼接，通常为 MIMIC-CXR-JPG 的 files/ 目录
+  vit: null                # HF ViT-Base/16 (224)，含图像预处理配置
+  gpt2: null               # train.py 使用 GPT-2 Small，train_report.py 使用 DistilGPT2
+  tokenizer: null          # 与解码器匹配的 GPT-2 分词器目录
+  output_dir: runs
+
+data:
+  threshold: 10            # 仅从训练集构建 Chen 词表
+  chen_max_length: 100     # 包含起始 0，先切片再解码。GPT-2 不二次截断
+  num_workers: 4           # 内存紧张或排错时设为 0
+
+optimizer:
+  name: adamw              # adamw | hybrid_muon
+  lr: 1.0e-4               # 两组中的 AdamW 峰值学习率
+  weight_decay: 0.01       # 共享，LayerNorm 和 bias 除外
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  muon:
+    lr: 1.0e-4
+    momentum: 0.95
+    nesterov: true
+    ns_steps: 5
+    adjust_lr_fn: match_rms_adamw
+
+training:
+  seed: 42
+  device: cuda             # 单卡；CPU 检查可用 cpu + fp32
+  precision: bf16          # bf16 | fp32
+  epochs: 5
+  batch_size: 8
+  val_batch_size: 8
+  accumulation_steps: 8    # 有效批量 8 × 8 = 64
+  max_grad_norm: 1.0
+  warmup_ratio: 0.05       # 预热后余弦衰减
+  log_every: 50            # 每隔多少个优化步打印一次，设为 0 仅输出轮次汇总

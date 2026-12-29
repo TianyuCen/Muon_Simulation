@@ -1,0 +1,13 @@
+# 复制为 report_config.local.yaml，填写本地评测工具路径。
+# 本文件只描述当前报告实验的解码和评测协议。
+generation:
+  min_new_tokens: 5
+  max_new_tokens: 128
+  num_beams: 3
+  do_sample: false
+evaluation:
+  coco_dir: null           # 指向含 meteor/meteor-1.5.jar 的 pycocoevalcap 目录
+  save_predictions: false  # 仅在私有环境中按需保存逐例 ID、参考文本和预测文本
+  selection: val_bleu_4
+  reference: chen
+  cider: false
