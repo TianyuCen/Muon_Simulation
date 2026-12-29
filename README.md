@@ -35,9 +35,6 @@ Follow the [training guide](multimodal/README.md) to install dependencies, confi
 
 R2Gen is one source of compatible annotations. Check the [record format and split sizes](multimodal/README.md#data-access) before comparing results across releases.
 
-> [!IMPORTANT]
-> The repository excludes datasets, model weights, and private run artifacts. Keep local paths in `*.local.yaml` files. Do not commit images, clinical text, predictions, or checkpoints.
-
 ## Reference results
 
 Both five-epoch DistilGPT2 runs selected epoch 4 by validation BLEU-4. The table shows test scores, peak GPU memory allocated during training, and elapsed time through the final evaluation.
